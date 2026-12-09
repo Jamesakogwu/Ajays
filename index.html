@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Discover AJAYs Resturant — a warm, unforgettable dining escape in Wuse.">
+  <title>AJAYs Resturant | Restaurant & Escape</title>
+  <style>
+    :root {
+      --forest: #17251d;
+      --forest-soft: #263a2e;
+      --cream: #f7f4ec;
+      --paper: #fffdf7;
+      --gold: #c99d58;
+      --gold-light: #e7c994;
+      --ink: #263127;
+      --muted: #73796e;
+      --line: #e8e2d5;
+      --shadow: 0 18px 55px rgba(30, 39, 29, .12);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body, button, input, select, textarea { font-family: var(--sans); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    .section-heading { max-width: 660px; margin: 0 auto 42px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    .section-heading h2 {
+      margin: 14px 0 12px;
+      color: var(--forest);
+      font: 400 clamp(36px, 5vw, 55px)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-heading p { max-width: 550px; margin: 0 auto; color: var(--muted); line-height: 1.8; }
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 23px;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: var(--gold);
+      color: #17251d;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--gold-light); border-color: var(--gold-light); }
+    .btn-outline { color: white; border-color: rgba(255,255,255,.62); background: transparent; }
+    .btn-outline:hover { color: var(--forest); background: white; border-color: white; }
+
+    /* Header */
+    .topline { padding: 9px 20px; color: #eee8d8; background: var(--forest); text-align: center; font-size: 10px; letter-spacing: .14em; }
+    .topline strong { color: var(--gold-light); font-weight: 700; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(255,253,247,.96);
+      border-bottom: 1px solid rgba(38,49,39,.08);
+      backdrop-filter: blur(12px);
+    }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--forest); text-decoration: none; }
+    .brand-mark {
+      width: 41px; height: 41px; display: grid; place-items: center;
+      border: 1px solid var(--gold); border-radius: 50%; color: var(--gold);
+      font: italic 22px var(--serif);
+    }
+    .brand-name { display: grid; gap: 3px; font-size: 14px; font-weight: 900; letter-spacing: .14em; }
+    .brand-name small { color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .23em; }
+    .main-nav { display: flex; align-items: center; gap: 29px; }
+    .main-nav a { color: #4a5147; font-size: 11px; font-weight: 700; text-decoration: none; transition: color .2s; }
+    .main-nav a:hover { color: var(--gold); }
+    .nav-book { min-height: 42px; padding-inline: 17px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; padding: 10px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+    .menu-toggle span { display: block; height: 2px; margin: 5px 0; background: var(--forest); transition: transform .2s; }
+
+    /* Hero */
+    .hero {
+      min-height: min(690px, 78vw);
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background: #29372d url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85") center 52%/cover no-repeat;
+    }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,26,19,.82) 0%, rgba(14,26,19,.58) 47%, rgba(14,26,19,.12) 100%); }
+    .hero-content { position: relative; z-index: 1; width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 92px 0 106px; }
+    .hero .eyebrow { color: var(--gold-light); }
+    .hero h1 { max-width: 720px; margin: 21px 0 20px; font: 400 clamp(54px, 8vw, 92px)/.99 var(--serif); letter-spacing: -.045em; }
+    .hero h1 em { color: var(--gold-light); font-weight: 400; }
+    .hero-copy { max-width: 500px; margin: 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 38px; color: rgba(255,255,255,.8); font-size: 11px; letter-spacing: .05em; }
+    .stars { color: var(--gold-light); letter-spacing: .12em; }
+    .hero-scroll { position: absolute; bottom: 24px; left: 50%; color: rgba(255,255,255,.7); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; transform: translateX(-50%); }
+
+    /* Introduction */
+    .intro { padding: 104px 0; background: var(--cream); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 74px; }
+    .intro-photo {
+      min-height: 450px; position: relative;
+      background: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85") center/cover;
+    }
+    .intro-photo::after { content: ""; position: absolute; inset: 15px -15px -15px 15px; border: 1px solid var(--gold); pointer-events: none; }
+    .intro-copy .eyebrow { color: var(--gold); }
+    .intro-copy h2 { margin: 16px 0; color: var(--forest); font: 400 clamp(37px, 4vw, 53px)/1.08 var(--serif); letter-spacing: -.035em; }
+    .intro-copy p { margin: 0 0 14px; color: var(--muted); line-height: 1.9; font-size: 14px; }
+    .signature { margin-top: 25px; color: var(--forest); font: italic 24px var(--serif); }
+    .signature small { display: block; margin-top: 5px; color: var(--muted); font: 700 9px var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+    .perks { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 45px; border-block: 1px solid var(--line); }
+    .perk { padding: 22px 10px; text-align: center; }
+    .perk + .perk { border-left: 1px solid var(--line); }
+    .perk b { display: block; color: var(--forest); font: 400 26px var(--serif); }
+    .perk span { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+    /* Menu */
+    .menu-section { padding: 100px 0 105px; }
+    .filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: -10px 0 34px; }
+    .filter-btn { padding: 10px 17px; border: 1px solid var(--line); border-radius: 30px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .08em; cursor: pointer; transition: .2s; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--forest); background: var(--forest); color: white; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .dish-card { overflow: hidden; border: 1px solid var(--line); background: white; transition: transform .25s, box-shadow .25s; }
+    .dish-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .dish-card[hidden] { display: none; }
+    .dish-image { height: 205px; position: relative; overflow: hidden; background: #ddd; }
+    .dish-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .dish-card:hover .dish-image img { transform: scale(1.05); }
+    .dish-tag { position: absolute; top: 14px; left: 14px; padding: 7px 10px; background: var(--paper); color: var(--forest); font-size: 8px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .photo-credit { position: absolute; z-index: 1; bottom: 8px; left: 8px; max-width: calc(100% - 16px); padding: 6px 8px; background: rgba(15, 23, 18, .78); color: white; font-size: 8px; line-height: 1.4; }
+    .photo-credit a { color: white; text-decoration: underline; text-underline-offset: 2px; }
+    .dish-info { padding: 20px 21px 22px; }
+    .dish-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .dish-title h3 { margin: 0; color: var(--forest); font: 400 21px var(--serif); }
+    .dish-title span { flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 900; }
+    .dish-info p { min-height: 42px; margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .menu-footnote { margin: 28px 0 0; color: var(--muted); text-align: center; font-size: 10px; }
+
+    /* Experience band */
+    .experience { min-height: 400px; display: grid; place-items: center; position: relative; overflow: hidden; color: white; text-align: center; background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85") center 55%/cover; }
+    .experience::before { content: ""; position: absolute; inset: 0; background: rgba(17,35,25,.62); }
+    .experience-content { position: relative; padding: 75px 24px; }
+    .experience .eyebrow { color: var(--gold-light); justify-content: center; }
+    .experience h2 { max-width: 700px; margin: 18px auto 16px; font: 400 clamp(38px, 5vw, 58px)/1.1 var(--serif); }
+    .experience p { max-width: 590px; margin: auto; color: rgba(255,255,255,.8); font-size: 13px; line-height: 1.8; }
+    .experience .btn { margin-top: 27px; }
+
+    /* Visit and footer */
+    .visit { padding: 100px 0; background: var(--cream); }
+    .visit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+    .visit-copy .eyebrow { color: var(--gold); }
+    .visit-copy h2 { margin: 15px 0 18px; color: var(--forest); font: 400 clamp(38px, 4.5vw, 56px)/1.05 var(--serif); }
+    .visit-copy > p { max-width: 450px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .visit-details { display: grid; gap: 18px; margin: 27px 0; }
+    .detail { display: flex; align-items: flex-start; gap: 14px; }
+    .detail-icon { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid #d9c9a9; border-radius: 50%; color: var(--gold); font-size: 14px; }
+    .detail b { display: block; margin: 1px 0 4px; color: var(--forest); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .detail span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .map-panel { min-height: 410px; position: relative; overflow: hidden; background: #d7ddcb; }
+    .map-panel iframe { width: 100%; height: 410px; border: 0; filter: saturate(.72); }
+    .map-caption { position: absolute; bottom: 15px; left: 15px; padding: 13px 17px; background: var(--paper); color: var(--forest); box-shadow: var(--shadow); font: 16px var(--serif); }
+    footer { padding: 53px 0 22px; color: #dddccd; background: var(--forest); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-bottom: 34px; }
+    footer .brand { color: white; }
+    footer .brand-name small { color: #b7b9aa; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 23px; }
+    .footer-links a { color: #dddccd; font-size: 10px; text-decoration: none; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 19px; border-top: 1px solid rgba(255,255,255,.14); color: #aeb3a7; font-size: 9px; }
+
+    /* Reservation dialog and toast */
+    dialog { width: min(520px, calc(100% - 28px)); max-height: min(90vh, 760px); padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 28px 90px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(12,21,15,.72); backdrop-filter: blur(3px); }
+    .dialog-inner { padding: 34px; }
+    .dialog-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .dialog-top h2 { margin: 9px 0 7px; color: var(--forest); font: 400 35px var(--serif); }
+    .dialog-top p { margin: 0 0 21px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .dialog-close { width: 38px; height: 38px; flex: 0 0 auto; border: 1px solid var(--line); background: transparent; font-size: 22px; cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--forest); font-size: 9px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0; background: white; color: var(--ink); font-size: 12px; }
+    .field textarea { min-height: 74px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: 18px; }
+    .form-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: center; }
+    .toast { position: fixed; z-index: 40; right: 22px; bottom: 22px; max-width: min(390px, calc(100% - 44px)); padding: 16px 19px; color: white; background: var(--forest); box-shadow: var(--shadow); font-size: 12px; line-height: 1.6; opacity: 0; pointer-events: none; transform: translateY(12px); transition: .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast strong { color: var(--gold-light); }
+    .to-top { position: fixed; z-index: 15; right: 19px; bottom: 19px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--gold); color: var(--forest); font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s; }
+    .to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .main-nav { gap: 16px; }
+      .nav-row { gap: 14px; }
+      .intro-grid { gap: 42px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .visit-grid { gap: 35px; }
+    }
+    @media (max-width: 650px) {
+      .wrap, .hero-content { width: min(100% - 36px, 520px); }
+      .topline { font-size: 8px; }
+      .nav-row { min-height: 68px; }
+      .menu-toggle { display: block; margin-left: auto; }
+      .main-nav {
+        position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch;
+        gap: 0; padding: 8px 18px 17px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 14px 18px rgba(0,0,0,.06);
+      }
+      .main-nav.open { display: flex; flex-direction: column; }
+      .main-nav a { padding: 13px 4px; border-bottom: 1px solid var(--line); }
+      .main-nav .nav-book { align-self: flex-start; margin-top: 12px; padding: 0 17px; border: 0; }
+      .hero { min-height: 610px; background-position: 58% center; }
+      .hero::before { background: linear-gradient(90deg, rgba(14,26,19,.82), rgba(14,26,19,.46)); }
+      .hero-content { padding: 76px 0 95px; }
+      .hero h1 { font-size: clamp(53px, 14vw, 76px); }
+      .hero-copy { font-size: 13px; }
+      .intro, .menu-section, .visit { padding: 72px 0; }
+      .intro-grid, .visit-grid { grid-template-columns: 1fr; }
+      .intro-grid { gap: 42px; }
+      .intro-photo { min-height: 330px; margin-right: 10px; }
+      .intro-copy h2 { font-size: 42px; }
+      .menu-grid { gap: 13px; }
+      .dish-image { height: 155px; }
+      .dish-info { padding: 15px; }
+      .dish-title h3 { font-size: 18px; }
+      .dish-title span { font-size: 11px; }
+      .dish-info p { min-height: 58px; font-size: 10px; }
+      .dish-tag { top: 9px; left: 9px; padding: 6px 7px; font-size: 7px; }
+      .perks { margin-top: 33px; }
+      .perk b { font-size: 23px; }
+      .perk span { font-size: 8px; }
+      .experience { min-height: 350px; }
+      .map-panel, .map-panel iframe { min-height: 320px; height: 320px; }
+      .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-links { gap: 17px; }
+      .dialog-inner { padding: 25px 20px; }
+      .to-top { right: 13px; bottom: 13px; }
+    }
+    @media (max-width: 380px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .dish-image { height: 205px; }
+      .dish-info p { min-height: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">YOUR TABLE BY THE WATER <span aria-hidden="true">·</span> <strong>OPEN DAILY, 12 PM – 10 PM</strong></div>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="AJAYs Resturant home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">AJAYs Resturant<small>RESTAURANT & TREAT BAR</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#story">Our Story</a>
+        <a href="#menu">The Menu</a>
+        <a href="#experience">The Experience</a>
+        <a href="#visit">Find Us</a>
+        <button class="btn nav-book" type="button" data-open-booking>Reserve a Table</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">A little escape, a lot of flavor</span>
+        <h1>Come for the view.<br><em>Stay for the feeling.</em></h1>
+        <p class="hero-copy">Slow down, settle in, and enjoy Nigerian favorites made with care. From a proper plate of jollof to a cool, creamy milkshake, there’s always something good waiting at AJAYs Resturant in Wuse.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#menu">Explore our menu <span aria-hidden="true">↗</span></a>
+          <button class="btn btn-outline" type="button" data-open-booking>Book your escape</button>
+        </div>
+        <div class="hero-note"><span class="stars" aria-label="Five stars">★★★★★</span> <span>Good food. Unhurried moments. Always.</span></div>
+      </div>
+      <a class="hero-scroll" href="#story">Scroll to explore ↓</a>
+    </section>
+
+    <section class="intro" id="story">
+      <div class="wrap">
+        <div class="intro-grid">
+          <div class="intro-photo" role="img" aria-label="An elegant table set for a resort restaurant dinner"></div>
+          <div class="intro-copy">
+            <span class="eyebrow">Welcome to AJAYs Resturant</span>
+            <h2>Where every visit feels like a getaway.</h2>
+            <p>Right here in Wuse, AJAYs Resturant brings the warmth of Nigerian hospitality to a relaxed restaurant setting. Come as you are; leave a little more relaxed.</p>
+            <p>Our kitchen celebrates Nigerian classics, fresh ingredients, and the joy of sharing a table—from party-style jollof and hearty soups to refreshing smoothies and milkshakes.</p>
+            <div class="signature">See you at the table.<small>The AJAYs Resturant family</small></div>
+          </div>
+        </div>
+        <div class="perks" aria-label="Restaurant highlights">
+          <div class="perk"><b>Fresh</b><span>Seasonal ingredients</span></div>
+          <div class="perk"><b>Local</b><span>Made with care</span></div>
+          <div class="perk"><b>Yours</b><span>Room to unwind</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">A taste of Nigeria</span>
+          <h2>Naija favorites, made with love.</h2>
+          <p>From smoky jollof and fragrant basmati fried rice to comforting swallow and freshly blended drinks, find a new favorite at the table.</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter menu by category">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All favorites</button>
+          <button class="filter-btn" type="button" data-filter="nigerian" aria-pressed="false">Nigerian favorites</button>
+          <button class="filter-btn" type="button" data-filter="swallow" aria-pressed="false">Swallow meals</button>
+          <button class="filter-btn" type="button" data-filter="drinks" aria-pressed="false">Smoothies & shakes</button>
+        </div>
+        <div class="menu-grid" id="menu-grid">
+          <article class="dish-card" data-category="nigerian">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1664992960082-0ea299a9c53e?auto=format&fit=crop&w=1000&q=85" alt="Nigerian jollof rice with chicken skewers" loading="lazy"><span class="dish-tag">Nigerian classic</span><span class="photo-credit">Photo: <a href="https://unsplash.com/photos/a-bowl-of-food-woC24wGXsQ8" target="_blank" rel="noopener">Keesha's Kitchen · Unsplash</a></span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Party Jollof Rice</h3><span>₦8,500</span></div><p>Smoky tomato-pepper jollof, served with fried plantain and your choice of protein.</p></div>
+          </article>
+          <article class="dish-card" data-category="nigerian">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1000&q=85" alt="A neatly plated serving of fried rice with peas and carrots" loading="lazy"><span class="dish-tag">Made with basmati</span><span class="photo-credit">Photo: <a href="https://unsplash.com/photos/fried-rice-with-peas-and-carrots-rQX9eVpSFz8" target="_blank" rel="noopener">Christopher Alvarenga · Unsplash</a></span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Basmati Fried Rice</h3><span>₦10,500</span></div><p>Fragrant basmati rice tossed with mixed vegetables and Nigerian curry seasoning, served with plantain and a fresh side salad.</p></div>
+          </article>
+          <article class="dish-card" data-category="swallow">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1763048443535-1243379234e2?auto=format&fit=crop&w=1000&q=85" alt="A bowl of Nigerian egusi soup with assorted meats" loading="lazy"><span class="dish-tag">Swallow meal</span><span class="photo-credit">Photo: <a href="https://unsplash.com/photos/hands-holding-a-bowl-of-egusi-soup-with-assorted-meats-0A03YQqU4CU" target="_blank" rel="noopener">Tosan Dudun · Unsplash</a></span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Egusi & Pounded Yam</h3><span>₦11,500</span></div><p>Melon-seed soup with leafy greens and your choice of tender beef or fish.</p></div>
+          </article>
+          <article class="dish-card" data-category="swallow">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=1000&q=85" alt="Efo riro served with fufu in a white ceramic bowl" loading="lazy"><span class="dish-tag">Local comfort</span><span class="photo-credit">Photo: <a href="https://unsplash.com/photos/white-ceramic-bowl-with-green-vegetable-dish-kn_ANxnwCQ0" target="_blank" rel="noopener">Femoree · Unsplash</a></span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Efo Riro & Amala</h3><span>₦10,500</span></div><p>Rich spinach and pepper stew with assorted meat, paired with soft amala.</p></div>
+          </article>
+          <article class="dish-card" data-category="swallow">
+            <div class="dish-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Fufu_served_with_Ogbono_Soup.jpg/500px-Fufu_served_with_Ogbono_Soup.jpg" alt="Fufu served with Nigerian ogbono soup" loading="lazy"><span class="dish-tag">Swallow meal</span><span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Fufu_served_with_Ogbono_Soup.jpg" target="_blank" rel="noopener">Aderiqueza</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Ogbono & Fufu</h3><span>₦10,500</span></div><p>Silky draw soup with leafy greens and a side of soft fufu.</p></div>
+          </article>
+          <article class="dish-card" data-category="drinks">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=80" alt="Fresh fruit smoothie served chilled" loading="lazy"><span class="dish-tag">Freshly blended</span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Tropical Smoothie</h3><span>₦5,000</span></div><p>Mango, pineapple and banana blended smooth for a sunny, refreshing sip.</p></div>
+          </article>
+          <article class="dish-card" data-category="drinks">
+            <div class="dish-image"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Chilled_Zobo_drink.jpg" alt="A glass of chilled Nigerian zobo drink" loading="lazy"><span class="dish-tag">Local refreshment</span><span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Chilled_Zobo_drink.jpg" target="_blank" rel="noopener">Halima Waziri</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Chilled Zobo</h3><span>₦2,500</span></div><p>Hibiscus petals, pineapple and a hint of ginger—served ice cold.</p></div>
+          </article>
+          <article class="dish-card" data-category="drinks">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80" alt="A creamy strawberry milkshake topped with whipped cream" loading="lazy"><span class="dish-tag">Creamy favorite</span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Strawberry Milkshake</h3><span>₦5,500</span></div><p>Strawberries and creamy vanilla ice cream, blended thick and topped with cream.</p></div>
+          </article>
+          <article class="dish-card" data-category="drinks">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800&q=80" alt="A rich chocolate milkshake served cold" loading="lazy"><span class="dish-tag">Chocolate treat</span></div>
+            <div class="dish-info"><div class="dish-title"><h3>Chocolate Milkshake</h3><span>₦5,500</span></div><p>Chocolate, cold milk and vanilla ice cream blended into a smooth treat.</p></div>
+          </article>
+        </div>
+        <p class="menu-footnote">Menu and prices are sample details in Nigerian naira (₦) and may change. Please ask us about allergens and dietary needs.</p>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="experience-content">
+        <span class="eyebrow">Stay a little longer</span>
+        <h2>Make an evening of it.</h2>
+        <p>Bring your favorite people, find your favorite corner, and let the evening unfold. The best plans usually start with a table.</p>
+        <button class="btn" type="button" data-open-booking>Find your table <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div class="visit-copy">
+          <span class="eyebrow">Come find us</span>
+          <h2>Your seat is waiting.</h2>
+          <p>Questions, a special occasion, or just planning ahead? Give us a call or send a reservation request. We’d love to welcome you.</p>
+          <div class="visit-details">
+            <div class="detail"><span class="detail-icon" aria-hidden="true">⌖</span><div><b>Find us</b><span>AJAYs Resturant<br>Wuse, Abuja, FCT, Nigeria</span></div></div>
+            <div class="detail"><span class="detail-icon" aria-hidden="true">◷</span><div><b>Opening hours</b><span>Every day · 12:00 PM – 10:00 PM</span></div></div>
+            <div class="detail"><span class="detail-icon" aria-hidden="true">☎</span><div><b>Call us</b><span><a href="tel:+15550142789">+1 (555) 014-2789</a></span></div></div>
+          </div>
+          <button class="btn" type="button" data-open-booking>Request a reservation</button>
+        </div>
+        <div class="map-panel">
+          <iframe title="Map showing Wuse, Abuja, Nigeria" src="https://www.google.com/maps?q=Wuse%2C%20Abuja%2C%20Nigeria&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-caption">Wuse, Abuja, Nigeria.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#home" aria-label="AJAYs Resturant home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">AJAYs Resturant<small>RESTAURANT & TREAT BAR</small></span>
+        </a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#experience">Experience</a><a href="#visit">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> AJAYs Resturant. All rights reserved.</span><span>Made for good food & good company.</span></div>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div><span class="eyebrow">We saved you a seat</span><h2 id="booking-title">Request a table</h2><p>Send us your preferred details and our team will be in touch to confirm availability.</p></div>
+        <button class="dialog-close" type="button" aria-label="Close reservation form">×</button>
+      </div>
+      <form id="booking-form">
+        <div class="form-grid">
+          <div class="field"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" required placeholder="Name"></div>
+          <div class="field"><label for="guest-phone">Phone number</label><input id="guest-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+1 555 000 0000"></div>
+          <div class="field"><label for="booking-date">Date</label><input id="booking-date" name="date" type="date" required></div>
+          <div class="field"><label for="booking-time">Preferred time</label><select id="booking-time" name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></div>
+          <div class="field"><label for="guest-count">Guests</label><select id="guest-count" name="guests" required><option value="">Select party size</option><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7+ guests</option></select></div>
+          <div class="field"><label for="guest-email">Email (optional)</label><input id="guest-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field full"><label for="booking-note">A note for our team (optional)</label><textarea id="booking-note" name="note" placeholder="Celebration, seating preference, dietary needs…"></textarea></div>
+        </div>
+        <button class="btn form-submit" type="submit">Send reservation request</button>
+        <p class="form-note">This sends a request only; your table is not confirmed until our team contacts you.</p>
+      </form>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script>
+    const nav = document.querySelector(".main-nav");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const bookingDialog = document.querySelector("#booking-dialog");
+    const bookingForm = document.querySelector("#booking-form");
+    const toast = document.querySelector("#toast");
+    const dateInput = document.querySelector("#booking-date");
+    const toTop = document.querySelector(".to-top");
+    let toastTimer;
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    dateInput.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+
+    document.querySelectorAll("[data-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((filter) => {
+          const selected = filter === button;
+          filter.classList.toggle("active", selected);
+          filter.setAttribute("aria-pressed", String(selected));
+        });
+        document.querySelectorAll(".dish-card").forEach((card) => {
+          card.hidden = category !== "all" && card.dataset.category !== category;
+        });
+      });
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 6500);
+    }
+
+    document.querySelectorAll("[data-open-booking]").forEach((button) => {
+      button.addEventListener("click", () => bookingDialog.showModal());
+    });
+    document.querySelector(".dialog-close").addEventListener("click", () => bookingDialog.close());
+    bookingDialog.addEventListener("click", (event) => {
+      if (event.target === bookingDialog) bookingDialog.close();
+    });
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      const guestName = bookingForm.elements.name.value.trim();
+      bookingDialog.close();
+      bookingForm.reset();
+      dateInput.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      showToast(`Thanks, ${guestName}! Your request is ready. Please call us to confirm your table.`);
+    });
+
+    window.addEventListener("scroll", () => toTop.classList.toggle("visible", window.scrollY > 500), { passive: true });
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
